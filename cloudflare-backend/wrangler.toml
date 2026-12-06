@@ -1,0 +1,35 @@
+name = "hm-world-backend"
+main = "src/worker.js"
+compatibility_date = "2025-03-01"
+
+# Free-tier D1 database (create via: wrangler d1 create hm-world-db)
+[[d1_databases]]
+binding = "DB"
+database_name = "hm-world-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Free-tier Durable Objects (MUST use SQLite storage backend via new_sqlite_classes)
+[[durable_objects.bindings]]
+name = "DISTRICT_ROOM"
+class_name = "DistrictRoomDO"
+
+[[durable_objects.bindings]]
+name = "GLOBAL_HUB"
+class_name = "GlobalHubDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["DistrictRoomDO", "GlobalHubDO"]
+
+# Optional Free-Tier Cloudflare R2 bucket (10 GB/month free, zero egress fee):
+# Create with: wrangler r2 bucket create hm-world-assets
+# [[r2_buckets]]
+# binding = "ASSETS_BUCKET"
+# bucket_name = "hm-world-assets"
+
+[vars]
+APP_ENV = "production"
+ALLOWED_ORIGINS = "*"
+MAX_ROOM_CAPACITY = "20"
+MAX_CITY_INSTANCES = "10"

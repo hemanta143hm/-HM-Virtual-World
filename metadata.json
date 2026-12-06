@@ -1,0 +1,6 @@
+{
+  "name": "HM World",
+  "description": "An offline-first GTA-style Indian 3D open-world action, driving, and adventure game for Android.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

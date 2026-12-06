@@ -1,0 +1,14 @@
+{
+  "name": "hm-world-cloudflare-backend",
+  "version": "1.0.0",
+  "description": "Free-tier Cloudflare Workers + Durable Objects (SQLite + Hibernation) + D1 multiplayer backend for HM World",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  }
+}

@@ -1,0 +1,14 @@
+# Local Wrangler development secrets (.dev.vars) - NEVER commit real secrets
+# For production, run in Termux:
+#   wrangler secret put OWNER_PASSWORD
+#   wrangler secret put OWNER_TOTP_SECRET
+#   (Optional free email delivery for Forgot Password)
+#   wrangler secret put RESEND_API_KEY
+#   wrangler secret put RESET_FROM_EMAIL
+
+OWNER_PASSWORD=replace_with_strong_local_dev_password
+# Optional Base32 TOTP secret (e.g. JBSWY3DPEHPK3PXP) for 2FA
+# OWNER_TOTP_SECRET=
+# Optional Resend API key & sender address if enabling password reset emails
+# RESEND_API_KEY=
+# RESET_FROM_EMAIL=noreply@yourdomain.com

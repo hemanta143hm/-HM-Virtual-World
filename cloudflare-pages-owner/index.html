@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HM World • Owner Administration Dashboard</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">₹0 CLOUDFLARE PAGES • v3</span>
+      <h1>HM World Owner Console</h1>
+    </div>
+    <div class="server-box">
+      <input id="workerUrlInput" type="url" placeholder="https://hm-world-backend.yourname.workers.dev" />
+      <button id="checkServerBtn" type="button">Check Server</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="statusBanner" class="banner hidden"></section>
+
+    <section id="authCard" class="card auth-card">
+      <h2 id="authTitle">Owner Sign In</h2>
+      <p id="authSubtitle" class="muted">Enter your Worker URL above, then sign in with your Cloudflare Worker Secret owner password.</p>
+      <form id="ownerAuthForm" class="stack">
+        <label>
+          <span>Owner Password</span>
+          <input id="ownerPasswordInput" type="password" autocomplete="current-password" required placeholder="Owner password" />
+        </label>
+        <label id="totpFieldWrap" class="hidden">
+          <span>2FA TOTP Code (6 digits)</span>
+          <input id="ownerTotpInput" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
+        </label>
+        <button id="ownerSubmitBtn" type="submit" class="primary">Sign In as Owner</button>
+      </form>
+    </section>
+
+    <section id="dashboardWrap" class="hidden stack-lg">
+      <div class="kpi-grid">
+        <div class="card kpi">
+          <span class="muted">Online Players</span>
+          <strong id="kpiOnlineCount">0</strong>
+        </div>
+        <div class="card kpi">
+          <span class="muted">Connected Rooms</span>
+          <strong id="kpiConnectedRooms">0</strong>
+        </div>
+        <div class="card kpi">
+          <span class="muted">Permanent Accounts</span>
+          <strong id="kpiPermanentCount">0</strong>
+        </div>
+        <div class="card kpi">
+          <span class="muted">Guest Accounts (Converted)</span>
+          <strong id="kpiGuestCount">0 (0)</strong>
+        </div>
+        <div class="card kpi">
+          <span class="muted">Open Reports</span>
+          <strong id="kpiOpenReports">0</strong>
+        </div>
+        <div class="card kpi">
+          <span class="muted">Server Health & Maint</span>
+          <strong id="kpiMaintenance">OK • OFF</strong>
+        </div>
+        <div class="card kpi">
+          <span class="muted">Weather Override</span>
+          <strong id="kpiWeather">AUTO</strong>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card stack">
+          <h3>Publish World Announcement</h3>
+          <input id="annTitleInput" type="text" maxlength="80" placeholder="Announcement title" />
+          <textarea id="annBodyInput" rows="3" maxlength="320" placeholder="Message shown in-game across all districts..."></textarea>
+          <button id="publishAnnBtn" type="button" class="primary">Publish Announcement</button>
+        </div>
+
+        <div class="card stack">
+          <h3>Remote Config & Maintenance</h3>
+          <input id="motdInput" type="text" maxlength="200" placeholder="Message of the day" />
+          <select id="weatherSelect">
+            <option value="AUTO">Weather: AUTO (Dynamic Cycle)</option>
+            <option value="CLEAR">Weather: Force Clear Skies</option>
+            <option value="RAIN">Weather: Monsoon Rain</option>
+          </select>
+          <div class="row">
+            <button id="saveConfigBtn" type="button" class="primary">Save Remote Config</button>
+            <button id="toggleMaintBtn" type="button" class="danger">Toggle Maintenance</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <h3>Schedule Live City Event</h3>
+        <div class="event-row">
+          <input id="evtTitleInput" type="text" maxlength="80" placeholder="Event title (e.g. Chandni Bazaar Race)" />
+          <select id="evtDistrictSelect">
+            <option value="CITY_CENTRE">Rajpath Chowk</option>
+            <option value="RESIDENTIAL">Shanti Nagar</option>
+            <option value="INDIAN_BAZAAR">Chandni Bazaar</option>
+            <option value="ENTERTAINMENT">Masti Hub</option>
+            <option value="GREEN_PARK">Bagh Garden</option>
+            <option value="VEHICLE_DISTRICT">Raftar Zone</option>
+            <option value="COMBAT_ARENA">Akhaada Arena</option>
+            <option value="TRANSIT_HUB">HM Junction</option>
+            <option value="CIVIC_SERVICES">Civic Services</option>
+            <option value="UNIVERSITY_CAMPUS">Nalanda Campus</option>
+            <option value="EAST_SUBURBS">Kaveri Enclave</option>
+            <option value="RIVERFRONT">Riverfront Ghat</option>
+          </select>
+          <input id="evtCoinsInput" type="number" min="0" max="2000" value="250" />
+        </div>
+        <input id="evtDescInput" type="text" maxlength="240" placeholder="Event description..." />
+        <button id="scheduleEvtBtn" type="button" class="primary">Launch Event Now</button>
+      </div>
+
+      <div class="two-col">
+        <div class="card stack">
+          <div class="row-between">
+            <h3>Player Search & Accounts</h3>
+            <button id="refreshDashBtn" type="button">Refresh All</button>
+          </div>
+          <div class="row">
+            <input id="playerSearchInput" type="text" placeholder="Search by player name or HM-P/HM-G ID..." style="flex:1;" />
+            <button id="playerSearchBtn" type="button">Search</button>
+          </div>
+          <div id="playersList" class="list"></div>
+        </div>
+
+        <div class="card stack">
+          <h3>Active District Rooms</h3>
+          <div id="roomsList" class="list"></div>
+        </div>
+      </div>
+
+      <div id="inspectorCard" class="card stack hidden">
+        <div class="row-between">
+          <h3 id="inspectorTitle">Player Profile Inspector</h3>
+          <button id="closeInspectorBtn" type="button">Close</button>
+        </div>
+        <div id="inspectorBody" class="stack muted"></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card stack">
+          <h3>Moderation Reports</h3>
+          <div id="reportsList" class="list"></div>
+        </div>
+
+        <div class="card stack">
+          <h3>Backend Error Monitor</h3>
+          <div id="errorsList" class="list"></div>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <h3>Owner Audit Log</h3>
+        <div id="auditList" class="list"></div>
+      </div>
+
+      <div class="row-between">
+        <button id="logoutBtn" type="button" class="danger">Log Out (Clear Memory Token)</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>
