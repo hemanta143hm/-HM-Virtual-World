@@ -20,7 +20,7 @@ android {
     versionName = "1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    val prodApiUrl = (System.getenv("HM_BACKEND_BASE_URL") ?: "https://hm-world-backend.hm-city.workers.dev").trimEnd('/')
+    val prodApiUrl = (System.getenv("HM_BACKEND_BASE_URL") ?: "https://hm-virtual-world.malikhemanta297.workers.dev").trimEnd('/')
     buildConfigField("String", "PRODUCTION_API_URL", "\"$prodApiUrl\"")
   }
 

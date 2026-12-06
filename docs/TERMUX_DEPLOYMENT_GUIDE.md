@@ -43,7 +43,7 @@ wrangler secret put OWNER_PASSWORD
 wrangler deploy
 ```
 Note the live URL printed by Wrangler, e.g.:
-`https://hm-world-backend.<your-subdomain>.workers.dev`
+`https://hm-virtual-world.malikhemanta297.workers.dev`
 
 ## 6. Deploy Owner Dashboard to Cloudflare Pages (Free)
 From the project root:
@@ -51,11 +51,11 @@ From the project root:
 wrangler pages project create hm-world-owner --production-branch=main
 wrangler pages deploy cloudflare-pages-owner --project-name=hm-world-owner
 ```
-Open the resulting `https://hm-world-owner.pages.dev` URL, paste your Worker URL (`https://hm-world-backend.<your-subdomain>.workers.dev`), and log in with your Owner password.
+Open the resulting `https://hm-world-owner.pages.dev` URL, paste your Worker URL (`https://hm-virtual-world.malikhemanta297.workers.dev`), and log in with your Owner password.
 
 ## 7. Point the HM World Android Release APK at Your Live Server
 Ordinary players never enter a server URL inside the game UI. Set `HM_BACKEND_BASE_URL` when building the APK (via environment variable or Gradle property) so `BuildConfig.PRODUCTION_API_URL` bakes in your deployed Worker URL:
 ```bash
-HM_BACKEND_BASE_URL=https://hm-world-backend.<your-subdomain>.workers.dev gradle :app:assembleDebug
+HM_BACKEND_BASE_URL=https://hm-virtual-world.malikhemanta297.workers.dev ./gradlew :app:assembleDebug
 ```
 *(Owners/maintainers can also temporarily override the URL inside the password-protected **In-App Owner Console** for staging tests without rebuilding.)*
