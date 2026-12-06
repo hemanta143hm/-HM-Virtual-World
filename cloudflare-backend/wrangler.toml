@@ -6,7 +6,7 @@ compatibility_date = "2025-03-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "hm-world-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "1375a10b-5917-46cf-94e5-a343738bb959"
 migrations_dir = "migrations"
 
 # Free-tier Durable Objects (MUST use SQLite storage backend via new_sqlite_classes)
