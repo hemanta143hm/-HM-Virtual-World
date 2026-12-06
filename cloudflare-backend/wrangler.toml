@@ -1,4 +1,4 @@
-name = "hm-world-backend"
+name = "hm-virtual-world"
 main = "src/worker.js"
 compatibility_date = "2025-03-01"
 
