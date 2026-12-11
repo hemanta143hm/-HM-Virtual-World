@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>HM Virtual World</title>
+</head>
+<body>
+  <div id="app">
+    <section id="login-screen">
+      <div class="brand">HM <span>VIRTUAL WORLD</span></div>
+      <h1>WELCOME TO HM CITY</h1>
+      <p class="sub">A living virtual world. Explore. Meet. Play.</p>
+      <div class="login-card">
+        <input id="player-name" placeholder="Your player name" maxlength="20">
+        <input id="email" type="email" placeholder="Email address">
+        <input id="password" type="password" placeholder="Password">
+        <button id="login-btn">LOGIN</button>
+        <button id="guest-btn" class="secondary">PLAY AS GUEST</button>
+        <p id="status">Connecting to HM World server...</p>
+      </div>
+    </section>
+
+    <section id="game-screen" class="hidden">
+      <div class="topbar">
+        <b>HM <span>WORLD</span></b>
+        <span id="player-label">Player</span>
+        <span id="online-label">Online: --</span>
+        <button id="logout-btn">EXIT</button>
+      </div>
+      <div id="scene"></div>
+      <div class="help">WASD / Arrow keys · Move | Drag screen to look</div>
+      <div id="touch-controls">
+        <button data-key="w">▲</button>
+        <div><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div>
+      </div>
+      <div id="chat">
+        <div id="chat-log">HM City Online</div>
+        <form id="chat-form">
+          <input id="chat-input" maxlength="180" placeholder="Message...">
+          <button>SEND</button>
+        </form>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

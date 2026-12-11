@@ -16,3 +16,17 @@
 local.properties
 .env
 debug.keystore
+
+# Dependencies and build files
+node_modules/
+**/node_modules/
+.gradle/
+**/build/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+local.properties
+*.jks
+*.keystore

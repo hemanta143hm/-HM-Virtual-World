@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+body{margin:0;background:#07111f;color:#fff;font-family:Arial,sans-serif}
+button,input{font:inherit}
+button{border:0;border-radius:9px;padding:13px;background:#16b8a6;color:#03121a;font-weight:800;cursor:pointer}
+input{width:100%;padding:14px;border:1px solid #263b50;border-radius:9px;background:#101f30;color:white;outline:none}
+#login-screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 50% 20%,#17415a,#07111f 65%)}
+.brand{font-size:25px;font-weight:900;letter-spacing:3px;color:#21d5bd}
+.brand span,.topbar span{color:#fff}
+h1{font-size:clamp(25px,6vw,44px);text-align:center;margin:35px 0 8px}
+.sub{color:#a8bdcc;text-align:center}
+.login-card{width:min(100%,390px);display:grid;gap:12px;margin-top:25px;padding:22px;background:#0c1a29;border:1px solid #29465b;border-radius:16px;box-shadow:0 20px 70px #0008}
+.secondary{background:#243b50;color:#fff}
+#status{color:#9db2c2;font-size:13px;text-align:center;min-height:18px}
+.hidden{display:none!important}
+#game-screen{height:100dvh;overflow:hidden}
+.topbar{height:52px;display:flex;align-items:center;justify-content:space-around;background:#091725;border-bottom:1px solid #254055;position:relative;z-index:2;font-size:13px}
+.topbar b{color:#1dd5bd;font-size:16px}
+.topbar button{padding:8px 12px}
+#scene{position:absolute;inset:52px 0 0}
+.help{position:absolute;top:62px;left:10px;background:#07111fcc;padding:8px;border-radius:7px;font-size:11px;color:#c6d7e2;pointer-events:none}
+#chat{position:absolute;left:10px;bottom:12px;width:min(310px,70vw);background:#07111fd9;border:1px solid #315069;border-radius:10px;padding:8px}
+#chat-log{height:95px;overflow:auto;font-size:12px;color:#d5e6ef;white-space:pre-wrap}
+#chat-form{display:flex;gap:5px;margin-top:6px}
+#chat-form input{padding:9px;min-width:0}
+#chat-form button{padding:8px}
+#touch-controls{position:absolute;right:15px;bottom:24px;display:grid;justify-items:center;gap:5px;touch-action:none}
+#touch-controls div{display:flex;gap:5px}
+#touch-controls button{width:48px;height:48px;border-radius:50%;background:#102b3dcc;color:white;border:1px solid #5c899c;padding:0;font-size:18px;touch-action:none}
+@media(min-width:800px){#touch-controls{opacity:.45}.help{font-size:13px}}
